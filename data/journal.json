@@ -1,0 +1,16 @@
+{
+  "posts": [
+    {"slug":"kashmiri-vs-iranian-saffron","title":"Kashmiri vs Iranian saffron: the chemistry, not the story","status":"full","brief":"Crocin, picrocrocin, safranal — why the lab report is the only honest way to tell them apart."},
+    {"slug":"how-to-verify-gi-saffron","title":"How to verify GI saffron before you spend on it","status":"full","brief":"ISO 3632, the float test, the paper test, and the one document that actually settles it."},
+    {"slug":"bhaderwah-rajma-terroir","title":"Why Bhaderwah rajma cooks the way it does","status":"full","brief":"Altitude, thin skins, and a Jammu valley that grows the bean we grew up on."},
+    {"slug":"the-kani-weave","title":"The kani weave: colour carried on a wooden spool","status":"brief","brief":"How each colour in a kani pashmina rides its own kani, and why one shawl takes months."},
+    {"slug":"kahwa-ritual","title":"The kahwa ritual, and how to build it at home","status":"brief","brief":"Saffron, almond, cardamom, and the samovar — the tea that is really a gathering."},
+    {"slug":"noon-chai-pink","title":"Why noon chai turns pink","status":"brief","brief":"The chemistry of the salt tea, and the patience it demands."},
+    {"slug":"mushk-budij-lost-rice","title":"Mushk budij: the aromatic rice Kashmir nearly lost","status":"brief","brief":"An heirloom feast-rice, displaced by yield, and why it is worth bringing back."},
+    {"slug":"walnut-tree-table-to-room","title":"The walnut tree, from table to room","status":"brief","brief":"One tree gives Kashmir both its mamra-grade kernels and its carved wood."},
+    {"slug":"papier-mache-naqashi","title":"Naqashi: painting papier-mache without a stencil","status":"brief","brief":"Mineral pigments, a fine brush, and a tradition that resists the machine."},
+    {"slug":"herath-samagri-abroad","title":"Keeping Herath whole when you live abroad","status":"brief","brief":"What the Kashmiri Pandit Shivratri needs, and why the diaspora improvises it every year."},
+    {"slug":"sulai-honey-crystal","title":"Why real sulai honey crystallises in winter","status":"brief","brief":"Raw, unheated, single-forest — and how the crystals prove it."},
+    {"slug":"gi-tag-explained","title":"A GI tag is not marketing","status":"brief","brief":"What Champagne, Darjeeling, and Kashmir saffron have in common, legally."}
+  ]
+}

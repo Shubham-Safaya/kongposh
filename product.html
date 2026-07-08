@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KesarKong</title>
+<meta name="description" content="A KesarKong product — traceable to source, pre-launch waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json" id="product-jsonld"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./"><span class="brand-name" data-brand>KesarKong</span></a>
+  <nav aria-label="Primary">
+    <a href="shop.html">Shop</a>
+    <a href="heritage.html">GI heritage</a>
+    <a href="herath.html">Herath Box</a>
+    <a href="journal.html">Journal</a>
+    <a href="verify.html?batch=KP-25-LTP-01">Verify</a>
+  </nav>
+</header>
+<main class="subpage" id="product">Loading…</main>
+<footer class="site-footer">
+  <p><a href="shop.html">← back to the house</a></p>
+  <p class="fine">Prices indicative, pre-launch. Waitlist &amp; WhatsApp pre-order only. © <span id="year"></span> KesarKong.</p>
+</footer>
+<script src="shop.js"></script>
+<script>
+document.querySelectorAll("[data-brand]").forEach(el => el.textContent = "KesarKong");
+document.getElementById("year").textContent = new Date().getFullYear();
+const id = new URLSearchParams(location.search).get("id");
+fetch("data/catalog.json").then(r => r.json()).then(data => {
+  const p = data.products.find(x => x.id === id);
+  const rate = data.usd_inr_indicative;
+  const main = document.getElementById("product");
+  if (!p) { main.innerHTML = '<h1>Not found</h1><p><a href="shop.html">← back to the house</a></p>'; return; }
+  document.title = `${p.name} — KesarKong`;
+  document.querySelector('meta[name=description]').content = p.tagline + " — " + p.desc.slice(0, 110);
+  // schema.org Product (offer marked PreOrder — honest)
+  document.getElementById("product-jsonld").textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "Product", name: p.name,
+    description: p.desc, brand: {"@type": "Brand", name: "KesarKong"},
+    category: p.cat, offers: {"@type": "Offer", priceCurrency: "INR", price: p.price_inr,
+      availability: "https://schema.org/PreOrder", url: location.href}
+  });
+  const badges = `${p.gi ? '<span class="badge badge-gi">GI-tagged</span>' : ''}${p.jammu ? '<span class="badge badge-jammu">Jammu line</span>' : ''}<span class="badge badge-soon">Pre-launch · waitlist</span>`;
+  main.innerHTML = `
+    <p style="font-size:.8rem"><a href="shop.html">← the house</a></p>
+    <div>${badges}</div>
+    <h1>${p.name}</h1>
+    <p style="font-size:1.05rem;color:var(--porcelain)">${p.tagline}</p>
+    <div id="curbar" style="margin:14px 0"></div>
+    <p style="font-size:1.4rem"><span class="pprice" style="color:var(--saffron-gold);font-weight:700" data-price-inr="${p.price_inr}" data-rate="${rate}"></span>
+      <span style="color:var(--porcelain-dim);font-size:.9rem"> / ${p.unit}</span></p>
+    <p>${p.desc}</p>
+    <p style="color:var(--porcelain-dim)"><strong>Origin:</strong> ${p.origin}</p>
+    ${p.provenance ? `<div class="prov-strip"><strong>Traceable to source.</strong> Each batch will carry a provenance record — harvest date, farm or artisan, and a lab report where it applies. ${p.batch ? `<a href="verify.html?batch=${p.batch}">See a sample batch record →</a>` : 'Batch pages go live with the first harvest.'}</div>` : ''}
+    <div class="cta-row">
+      <button class="btn-wl" onclick="document.getElementById('wl').scrollIntoView({behavior:'smooth'})">Join the waitlist</button>
+      <a class="btn-wa" id="wa" href="#">Pre-order on WhatsApp</a>
+    </div>
+    <section id="wl" style="margin-top:26px">
+      <h2>Reserve ${p.name}</h2>
+      <p>No charge now. We will reach out when the founding batch is ready.</p>
+      <form id="wl-form" action="${FORMSPREE_ENDPOINT}" method="POST" style="max-width:420px">
+        <input type="hidden" name="product" value="${p.name}">
+        <label style="display:block;margin:8px 0 4px;color:var(--porcelain)">Name<br>
+          <input name="name" required style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--porcelain-dim);background:var(--panel);color:var(--porcelain)"></label>
+        <label style="display:block;margin:8px 0 4px;color:var(--porcelain)">Email<br>
+          <input name="email" type="email" required style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--porcelain-dim);background:var(--panel);color:var(--porcelain)"></label>
+        <button class="btn-wl" type="submit" style="margin-top:12px">Reserve my place</button>
+      </form>
+    </section>`;
+  document.getElementById("curbar").innerHTML = currencyBar();
+  document.querySelectorAll("[data-price-inr]").forEach(renderPrice);
+  const wa = document.getElementById("wa");
+  if (WHATSAPP_NUMBER.startsWith("TODO")) { wa.style.display = "none"; }
+  else { wa.href = whatsappLink(p.name); }
+});
+</script>
+</body>
+</html>

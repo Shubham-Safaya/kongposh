@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — KesarKong</title>
+<meta name="description" content="Field notes on Kashmiri and Jammu provenance: saffron chemistry, GI crafts, heirloom grains, and the rituals they belong to.">
+<link rel="canonical" href="https://shubham-safaya.github.io/kesarkong/journal.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./"><span class="brand-name" data-brand>KesarKong</span></a>
+  <nav aria-label="Primary">
+    <a href="shop.html">Shop</a>
+    <a href="heritage.html">GI heritage</a>
+    <a href="herath.html">Herath Box</a>
+    <a href="journal.html" class="on">Journal</a>
+    <a href="verify.html?batch=KP-25-LTP-01">Verify</a>
+  </nav>
+</header>
+<main class="subpage">
+  <h1>Journal</h1>
+  <p>Field notes on provenance — the chemistry, the craft, and the rituals. Some are written; the rest are on the way.</p>
+  <ul class="journal-list" id="list">Loading…</ul>
+</main>
+<footer class="site-footer">
+  <p><a href="./">Home</a> · <a href="shop.html">Shop</a> · <a href="heritage.html">GI heritage</a> · <a href="https://shubham-safaya.github.io/">Portfolio</a></p>
+</footer>
+<script>
+document.querySelectorAll("[data-brand]").forEach(el => el.textContent = "KesarKong");
+fetch("data/journal.json").then(r=>r.json()).then(d=>{
+  document.getElementById("list").innerHTML = d.posts.map(p =>
+    p.status === "full"
+      ? `<li><a href="journal/${p.slug}.html">${p.title}</a><div class="brief">${p.brief}</div></li>`
+      : `<li><span style="font-family:var(--font-display);font-size:1.1rem;color:var(--porcelain-dim)">${p.title}</span> <span class="badge badge-soon">soon</span><div class="brief">${p.brief}</div></li>`
+  ).join("");
+});
+</script>
+</body>
+</html>
