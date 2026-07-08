@@ -1,5 +1,5 @@
-/* Kong Posh — rename the brand in one place. */
-const BRAND_NAME = "Kong Posh";
+/* KesarKong — rename the brand in one place. */
+const BRAND_NAME = "KesarKong";
 const CONTACT_EMAIL = "safayashubham@gmail.com"; // TODO: swap for brand mailbox
 
 document.querySelectorAll("[data-brand]").forEach((el) => {
@@ -52,7 +52,7 @@ if (verifyRoot) {
   const batchId = (params.get("batch") || "").trim().toUpperCase();
 
   const stigmaMark =
-    '<svg viewBox="0 0 60 32" width="54" height="29" role="img" aria-label="Kong Posh three-stigma seal">' +
+    '<svg viewBox="0 0 60 32" width="54" height="29" role="img" aria-label="KesarKong three-stigma seal">' +
     '<path d="M30 30 V14 M30 15 C26 11 24 8 24 4 M30 15 C30 11 30 8 30 4 M30 15 C34 11 36 8 36 4" stroke="#a61c2b" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
     '<circle cx="24" cy="4" r="1.6" fill="#d99a2b"/><circle cx="30" cy="3.4" r="1.6" fill="#d99a2b"/><circle cx="36" cy="4" r="1.6" fill="#d99a2b"/></svg>';
 
